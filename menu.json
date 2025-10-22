@@ -1,0 +1,275 @@
+[
+    {
+      "id": 1,
+      "name": "Dehkada pizza",
+      "category": "All time Favorites",
+      "description": "Our signature pizza with a perfect blend of cheese, tomato sauce, and special herbs.",
+      "price": 12.90,
+      "image": "media/pizza1.png"
+    },
+    {
+      "id": 2,
+      "name": "Cheese burger",
+      "category": "All time Favorites",
+      "description": "Juicy beef patty smothered in cheddar cheese with crisp lettuce and tomato.",
+      "price": 24.12,
+      "image": "media/burger4.png"
+    },   
+    {
+      "id": 3,
+      "name": "Chicken Mushroom Pizza",
+      "category": "All time Favorites",
+      "description": "Tender chicken pieces with fresh mushrooms and melted mozzarella on a crispy crust.",
+      "price": 16.40,
+      "image": "media/pizza2.png"
+    },
+    {
+      "id": 4,
+      "name": "Special Burger",
+      "category": "All time Favorites",
+      "description": "A gourmet burger featuring premium ingredients and a unique flavor blend.",
+      "price": 27.94,
+      "image": "media/burger6.png"
+    },
+    {
+      "id": 5,
+      "name": "Coca Cola",
+      "category": "All time Favorites",
+      "description": "Black",
+      "price": 4.2,
+      "image": "media/drinks2.png"
+    },
+    {
+      "id": 6,
+      "name": "Dehkada pizza",
+      "category": "All time Favorites",
+      "description": "Our signature pizza with a perfect blend of cheese, tomato sauce, and special herbs.",
+      "price": 12.90,
+      "image": "media/burger1.png"
+    },
+    {
+      "id": 7,
+      "name": "Happy Monster",
+      "category": "All time Favorites",
+      "description": "Energic",
+      "price": 5.3,
+      "image": "media/drinks4.png"
+    },
+    {
+      "id": 8,
+      "name": "Beef Sausage",
+      "category": "All time Favorites",
+      "description": "Grilled beef sausage with sautéed onions and a hint of mustard on a soft bun.",
+      "price": 34.12,
+      "image": "media/sandwich4.png"
+    },
+    {
+      "id": 9,
+      "name": "Dehkada pizza",
+      "category": "Pizza",
+      "description": "Our signature pizza with a perfect blend of cheese, tomato sauce, and special herbs.",
+      "price": 12.90,
+      "image": "media/pizza1.png"
+    },
+    {
+      "id": 10,
+      "name": "Chicken mushroom pizza",
+      "category": "Pizza",
+      "description": "Tender chicken pieces with fresh mushrooms and melted mozzarella on a crispy crust.",
+      "price": 16.40,
+      "image": "media/pizza2.png"
+    },
+    {
+      "id": 11,
+      "name": "Vegetable pizza",
+      "category": "Pizza",
+      "description": "A colorful mix of bell peppers, onions, tomatoes, and olives topped with cheese.",
+      "price": 22.50,
+      "image": "media/pizza5.png"
+    },
+    {
+      "id": 12,
+      "name": "Mixed pizza",
+      "category": "Pizza",
+      "description": "A delightful combination of meat and vegetables for a satisfying bite every time.",
+      "price": 19.40,
+      "image": "media/pizza3.png"
+    },
+    {
+      "id": 13,
+      "name": "Family pizza",
+      "category": "Pizza",
+      "description": "Large pizza loaded with a variety of toppings, perfect for sharing with the family.",
+      "price": 25.86,
+      "image": "media/pizza4.png"
+    },
+    {
+      "id": 14,
+      "name": "Dehkada Special Burger",
+      "category": "Burger",
+      "description": "Signature burger with juicy beef patty, cheese, fresh lettuce, and our secret sauce.",
+      "price": 19.89,
+      "image": "media/burger1.png"
+    },
+    {
+      "id": 15,
+      "name": "Beef Burger",
+      "category": "Burger",
+      "description": "Classic beef burger with cheddar, tomato, lettuce, and a touch of mustard.",
+      "price": 28.43,
+      "image": "media/burger2.png"
+    },
+    {
+      "id": 16,
+      "name": "Chicken Burger",
+      "category": "Burger",
+      "description": "Grilled chicken breast with fresh veggies and a creamy mayo sauce.",
+      "price": 23.54,
+      "image": "media/burger3.png"
+    },
+    {
+      "id": 17,
+      "name": "Cheese Burger",
+      "category": "Burger",
+      "description": "Juicy beef patty smothered in cheddar cheese with crisp lettuce and tomato.",
+      "price": 24.12,
+      "image": "media/burger4.png"
+    },
+    {
+      "id": 18,
+      "name": "Double Burger",
+      "category": "Burger",
+      "description": "Two stacked beef patties with cheese, lettuce, tomato, and our signature sauce.",
+      "price": 36.12,
+      "image": "media/burger5.png"
+    },
+    {
+      "id": 19,
+      "name": "Special Burger",
+      "category": "Burger",
+      "description": "A gourmet burger featuring premium ingredients and a unique flavor blend.",
+      "price": 27.94,
+      "image": "media/burger6.png"
+    },
+    {
+      "id": 20,
+      "name": "Simple Burger",
+      "category": "Burger",
+      "description": "Classic burger with beef patty, lettuce, tomato, and a slice of cheese.",
+      "price": 18.46,
+      "image": "media/burger7.png"
+    },
+    {
+      "id": 21,
+      "name": "Tenori Sandwich",
+      "category": "Sandwich",
+      "description": "A hearty sandwich with beef, cheese, and fresh vegetables on toasted bread.",
+      "price": 34.23,
+      "image": "media/sandwich1.png"
+    },
+    {
+      "id": 22,
+      "name": "Chicken Special Sandwich",
+      "category": "Sandwich",
+      "description": "Grilled chicken, lettuce, tomato, and special sauce wrapped in a soft bun.",
+      "price": 23.98,
+      "image": "media/sandwich2.png"
+    },
+    {
+      "id": 23,
+      "name": "Lebanese Sandwich",
+      "category": "Sandwich",
+      "description": "Fresh Lebanese bread stuffed with seasoned meat, veggies, and garlic sauce.",
+      "price": 28.45,
+      "image": "media/sandwich5.png"
+    },
+    {
+      "id": 24,
+      "name": "Beef Sausage",
+      "category": "Sandwich",
+      "description": "Grilled beef sausage with sautéed onions and a hint of mustard on a soft bun.",
+      "price": 34.12,
+      "image": "media/sandwich4.png"
+    },
+    {
+      "id": 25,
+      "name": "Chicken Simple Sandwich",
+      "category": "Sandwich",
+      "description": "A simple yet tasty sandwich with tender chicken and fresh veggies.",
+      "price": 20.10,
+      "image": "media/sandwich3.png"
+    },
+    {
+      "id": 26,
+      "name": "Super Cola",
+      "category": "Drinks",
+      "description": "Black",
+      "price": 4.5,
+      "image": "media/drinks1.png"
+    },
+    {
+      "id": 27,
+      "name": "Coca Cola",
+      "category": "Drinks",
+      "description": "Black",
+      "price": 4.2,
+      "image": "media/drinks2.png"
+    },
+    {
+      "id": 28,
+      "name": "Meyhan Water",
+      "category": "Drinks",
+      "description": "Mineral water",
+      "price": 2.1,
+      "image": "media/drinks3.png"
+    },
+    {
+      "id": 29,
+      "name": "Happy Monster",
+      "category": "Drinks",
+      "description": "Energic",
+      "price": 5.3,
+      "image": "media/drinks4.png"
+    },
+    {
+      "id": 30,
+      "name": "Alkozay Orange",
+      "category": "Drinks",
+      "description": "orange soda",
+      "price": 3.87,
+      "image": "media/drinks5.png"
+    },
+    {
+      "id": 31,
+      "name": "Rana Sauces",
+      "category": "Side Dishes",
+      "description": "This pack has both white and red Rana Sauces.",
+      "price": 2.21,
+      "image": "media/sideDishess1.png"
+    },
+    {
+      "id": 32,
+      "name": "Dehkada Sauce",
+      "category": "Side Dishes",
+      "description": "Special homemade sauce with an unforgattable taste.",
+      "price": 2.14,
+      "image": "media/sideDishes2.png"
+    },
+    {
+      "id": 33,
+      "name": "Franch Freis",
+      "category": "Side Dishes",
+      "description": "Best Franch fries ever!",
+      "price": 5.12,
+      "image": "media/sideDishes33.png"
+    },
+    {
+      "id": 34,
+      "name": "Fried Chicken",
+      "category": "Side Dishes",
+      "description": "The best fried chicked ever",
+      "price": 6.26,
+      "image": "media/sideDishes4.png"
+    }
+]
+  

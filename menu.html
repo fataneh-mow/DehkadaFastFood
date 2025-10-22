@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dehkada Menu</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="media/hamburger.ico" type="image/x-icon">
+  <!-- Bootstrap CSS + JS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style/style.css">
+
+</head>
+
+<body>
+
+  <!-- navabr -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold bangers-regular fs-3 brand" href="#">Dehkada</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <li class="nav-item"><a class="nav-link active text-light navs" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link text-light navs" href="menu.html">Menu</a></li>
+            <li class="nav-item"><a class="nav-link text-light navs" href="card.html">Card</a></li>
+            <li class="nav-item"><a class="nav-link text-light navs" href="contact.html">Contact</a></li>
+            <li class="nav-item ms-lg-3">
+              <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- hero section -->
+  <section class="sec-1-menu vh-100 bg-warning bg-opacity-10 page-loaded">
+    <ul class="social-bar mr-5 ml-5">
+      <li><a href="#"><i class="fa-solid fa-location-dot"></i></a></li>
+      <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+      <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+    </ul>    
+    <div class="container">
+      <h1 class="fw-bold big-font-size bangers-regular bolded mb-1">Dehkada Fast Food Menu</h1>
+      <p class="fs-4 bangers-regular text-light mb-4">Enjoy The Variety of Food Here With Us!</p>
+      <a href="#sec-2" class="btn btn-warning btn-lg px-4">Order Now</a>
+    </div>
+  </section>
+
+  <!--menu section -->
+  <section id="sec-2" class="sec-2-menu py-5 animate-on-scroll">
+    <div class="container text-center">
+      <h1 class="bolded fw-bold">Dehkada Menu</h1>
+
+      <!-- Search Bar -->
+      <form id="search-form" class="d-flex justify-content-center align-items-center gap-2 mt-5 mb-5">
+        <input type="search" id="search" name="search" class="form-control w-50" placeholder="Search for a food...">
+        <button type="submit" class="btn btn-warning px-4">Search</button>
+      </form>
+
+      <div class="container my-5" id="menu-container">
+        <!-- Dynamic menu sections from the JSon will be loaded to here -->
+      </div>      
+    </div>
+  </section>
+  
+  <!-- the order page for btn order-now -->
+  <section id="order-page" class="d-none">
+    <nav class="navbar bg-dark py-3 px-4">
+      <button id="back-btn" class="btn btn-outline-warning">← Back</button>
+    </nav>
+  
+    <div class="container py-5">
+      <div id="order-item" class="d-flex justify-content-center align-items-center flex-wrap gap-4"></div>
+    </div>
+  </section>
+
+  <!-- the footer -->
+  <footer class="footer-menu text-light text-center py-5 animate-on-scroll">
+    <div class="container">
+      <h2 class="bangers-regular bolded mb-4">Why Dehkada?!</h2>
+      <ul class="list-unstyled fs-5 mb-4">
+        <li><strong>100%</strong> Fresh Meat</li>
+        <li><strong>100%</strong> Organic Vegetables</li>
+        <li><strong>100%</strong> Free Motor Courier</li>
+        <li><strong>Brand New Taste</strong></li>
+      </ul>
+      <a href="#sec-2" class="btn btn-warning mb-4">Order Now</a>
+      <div class="mb-3 fs-4">
+        <a href="https://www.google.com/maps" class="footer-icon mx-2"><i class="fa-solid fa-location-dot"></i></a>
+        <a href="https://www.facebook.com/Dkhfood" class="footer-icon mx-2"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/dehkadeh_fast_food_/" class="footer-icon mx-2"><i class="fa-brands fa-square-instagram"></i></a>
+      </div>
+      <p class="mb-1">Has No Other Branch</p>
+      <p class="mb-1"><a href="contact.html" class="footer-icon text-decoration-none">Contact Us</a></p>
+      <p class="mb-0 small text-secondary">© 2025 Dehkada Fast Food | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script src="script/script.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Dehkada</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="media/hamburger.ico" type="image/x-icon">
+    <!-- Bootstrap CSS + JS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            background: #f8f9fa;
+        }
+
+        header .navbar {
+            background: #202122;
+        }
+
+        header .navbar-brand {
+            color: #ffc107;
+            font-family: 'Bangers', cursive;
+        }
+
+        #logoutBtn {
+            margin-left: auto;
+        }
+
+        .role-section {
+            display: none;
+            min-height: calc(100vh - 56px);
+            flex-direction: row;
+            margin-top: 56px; /* push below fixed navbar */
+        }
+
+        .role-section.active {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            height: calc(100vh - 56px);
+            position: sticky;
+            top: 56px;
+            background: #f1f1f1;
+            color: #18191a;
+        }
+
+        .sidebar h2 {
+            font-family: 'Bangers', cursive;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #a0a4a7;
+            color: #ffc107;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .main-content h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 2.5rem;
+            color: #343a40;
+        }
+
+        .main-content p {
+            font-size: 1.1rem;
+            color: #495057;
+        }
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+        .role-section {
+            display: none;
+            min-height: calc(100vh - 56px);
+            flex-direction: row;
+            margin-top: 56px;
+        }
+        .role-section.active { display: flex; }
+
+        .sidebar {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            height: calc(100vh - 56px);
+            position: sticky;
+            top: 56px;
+            background: #f1f1f1;
+            color: #18191a;
+        }
+
+        .sidebar h2 {
+            font-family: 'Bangers', cursive;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #a0a4a7;
+            color: #ffc107;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+
+        .sidebar {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: #f8f9fa; 
+            color: #18191a;
+            border-right: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 8px 12px;
+            font-size: 1rem;
+            background: #ffffff; 
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            color: #343a40;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-toggle i {
+            font-size: 1.2rem;
+        }
+
+        .sidebar-toggle:hover {
+            background: #e9ecef;
+        }
+
+        @media (min-width: 992px) {
+            .sidebar {
+                height: calc(100vh - 56px);
+                position: sticky;
+                top: 56px;
+            }
+            
+        }
+        .collapse.show {
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #dee2e6;
+            color: #343a40;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- navabr this time differrnt -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-3" href="#">Dehkada</a>
+                <div class="ms-auto">
+                    <button id="logoutBtn" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="role-section">
+        <!-- Sidebar toggle button for mobile, and smaller ... -->
+        <button class="sidebar-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-admin" aria-controls="sidebar-admin" aria-expanded="false" aria-label="Toggle sidebar">
+        <i class="fa fa-bars"></i> Sidebar
+        </button>
+
+        <!-- sidebar -->
+        <nav id="sidebar-admin" class="sidebar collapse d-lg-flex flex-column">
+            <h2>Admin Dashboard</h2>
+            <a href="#" class="active" data-content="welcome">Welcome</a>
+            <a href="#" data-content="orders">Orders</a>
+            <a href="#" data-content="reports">Reports</a>
+        </nav>
+
+
+        <!-- min content of admin dash -->
+        <div id="main-admin" class="main-content">
+            <!-- welcome section -->
+            <section id="admin-welcome" class="admin-section active">
+                <h1 class="text-center">Welcome Admin</h1>
+                <img src="media/Order food (1).gif" alt="welcome to admin pic" style="display: block; margin: 0 auto;">
+                <hr class="my-4">
+
+                <!-- menu management starts here -->
+                <section id="admin-menu" class="p-4 bg-white shadow rounded">
+                    <h2 class="text-center mb-4">Manage Menu</h2>
+
+                    <!-- add new food form -->
+                    <form id="addFoodForm" class="border rounded p-3 mb-4 bg-light">
+                    <h4>Add New Food</h4>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                        <label>Name</label>
+                        <input type="text" id="foodName" class="form-control" required>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                        <label>Price ($)</label>
+                        <input type="number" id="foodPrice" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                        <label>Category</label>
+                        <input type="text" id="foodCategory" class="form-control" required>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                        <label>Description</label>
+                        <input type="text" id="foodDescription" class="form-control" required>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                        <label>Image URL</label>
+                        <input type="text" id="foodImage" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success mt-3">Add Food</button>
+                    </form>
+
+                    <!-- menu list -->
+                    <div id="menuList" class="border rounded p-3 bg-white">
+                    <h4>Current Menu Items</h4>
+                    <ul id="foodItems" class="list-group"></ul>
+                    </div>
+
+                    <div class="mt-3 text-center">
+                    <button id="resetMenuBtn" class="btn btn-danger">Reset to Default</button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- orders section -->
+            <section id="admin-orders" class="admin-section">
+                <h1 class="text-center">Orders</h1>
+                <div id="orders-container">
+                    <div class="mb-3">
+                        <label>Quantity</label>
+                        <input type="number" id="foodQty" class="form-control" value="1" min="1">
+                    </div>
+                </div>
+            </section>
+
+            
+
+            <!-- reports section -->
+            <section id="admin-reports" class="admin-section">
+                <h1>Reports</h1>
+
+                <!-- new reports -->
+                <div id="reports-new" class="mb-4">
+                    <h2>Orders ready by Chef</h2>
+                    <div id="reports-container">
+                        <!-- prders coming from chef archive will be rendered here by JS -->
+                    </div>
+                </div>
+
+                <!-- delivered orders -->
+                <div id="reports-delivered">
+                    <h2>Delivered Orders</h2>
+                    <div id="delivered-container">
+                        <!-- orders marked as delivered will appear here -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- Chef Dashboard -->
+    <section id="chef-dashboard" class="role-section">
+        <!-- sidebar toggle button for mobile -->
+        <button class="sidebar-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-chef" aria-controls="sidebar-admin" aria-expanded="false" aria-label="Toggle sidebar">
+        <i class="fa fa-bars"></i> Sidebar
+        </button>
+
+        <!-- sidebar -->
+        <nav id="sidebar-chef" class="sidebar collapse d-lg-flex flex-column">
+            <h2>Chef Dashboard</h2>
+            <a href="#" class="active" data-content="welcome">Welcome</a>
+            <a href="#" data-content="progress">Order Progress</a>
+            <a href="#" data-content="archive">Archive Orders</a>
+        </nav>
+
+
+        <!-- main content -->
+        <div id="main-chef" class="main-content">
+                <!-- welcome section for dear chef :) -->
+                <section id="chef-welcome" class="admin-section active">
+                    <h1>Welcome Chef</h1>
+                    <img src="media/Food prep.gif" class="welcome-gif mb-4" alt="welcome animated pic" style="display:block; margin:0 auto;">
+
+                    <!-- litchen display section-->
+                    <h2 class="mt-4">Kitchen Display</h2>
+                    <p class="text-muted mb-3 text-center">Orders sent from Admin will appear here. Click “Mark in Progress” when you start preparing them.</p>
+                    <div id="kitchen-container" class="w-100"></div>
+                </section>
+
+            
+
+            <!-- order process section -->
+            <section id="chef-progress" class="admin-section">
+                <h1>Order Progress</h1>
+                <div id="progress-container"></div>
+            </section>
+
+            <!-- archiving the prders section -->
+            <section id="chef-archive" class="admin-section">
+                <h1>Archive Orders</h1>
+                <div id="archive-container"></div>
+            </section>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+        // 1- cookies and login check 
+        function getCookie(name) {
+            const cookies = document.cookie.split("; ");
+            for (let cookie of cookies) {
+                const [key, value] = cookie.split("=");
+                if(key === name) return value;
+            }
+            return null;
+        }
+
+        const username = localStorage.getItem("username") || getCookie("username");
+        const role = localStorage.getItem("role") || getCookie("role");
+
+        const adminSection = document.getElementById("admin-dashboard");
+        const chefSection = document.getElementById("chef-dashboard");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        if (!username || !role) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (role === "admin") adminSection.classList.add("active");
+        if (role === "chef") chefSection.classList.add("active");
+
+        logoutBtn.addEventListener("click", () => {
+            localStorage.removeItem("username");
+            localStorage.removeItem("role");
+            document.cookie = "username=; expires=Thu,01 Jan 1970 00:00:00 UTC; path=/;";
+            document.cookie = "role=; expires=Thu,01 Jan 1970 00:00:00 UTC; path=/;";
+            window.location.href = "login.html";
+        });
+
+        // 2- sidebar navigation part and opening everything clicked correctly
+        function setupSidebar(sidebarId, rolePrefix) {
+            const sidebar = document.getElementById(sidebarId);
+            if (!sidebar) return;
+
+            const links = sidebar.querySelectorAll("a");
+            const sections = document.querySelectorAll(`#${rolePrefix}-dashboard section`);
+
+            links.forEach(link => {
+                link.addEventListener("click", async e => {
+                e.preventDefault();
+                links.forEach(l => l.classList.remove("active"));
+                link.classList.add("active");
+
+                const content = link.dataset.content;
+
+                // this can hide all sections
+                sections.forEach(sec => sec.classList.remove("active"));
+
+                // this can help me to see the selected section
+                const targetSection = document.getElementById(`${rolePrefix}-${content}`);
+                if (targetSection) targetSection.classList.add("active");
+                });
+            });
+        }
+
+        if (role === "admin") setupSidebar("sidebar-admin", "admin");
+        if (role === "chef") setupSidebar("sidebar-chef", "chef");
+
+        // 3- order logics goes here and after that ...
+        function loadAdminOrders() { 
+            return JSON.parse(localStorage.getItem("admin_orders")) || []; 
+        }
+
+        function saveAdminOrders(orders) { 
+            localStorage.setItem("admin_orders", JSON.stringify(orders)); }
+        function loadChefOrders() { return JSON.parse(localStorage.getItem("chef_orders")) || []; }
+        function saveChefOrders(orders) { localStorage.setItem("chef_orders", JSON.stringify(orders)); }
+
+            function renderAdminOrders() {
+                const container = document.getElementById("orders-container");
+                if (!container) return;
+                container.innerHTML = "";
+                const orders = loadAdminOrders();
+                if (!orders.length) { container.innerHTML = "<p>No orders yet.</p>"; return; }
+
+                orders.forEach((order, index) => {
+                    const card = document.createElement("div");
+                    card.classList.add("card", "mb-3", "p-3");
+                    card.innerHTML = `
+                        <h5>${order.name}</h5>
+                        <p>Quantity: ${order.qty}</p>
+                        <p>Price: $${order.price}</p>
+                        <p>Client: ${order.clientName} ${order.clientSurname}</p>
+                        ${order.tableNumber ? `<p>Table: ${order.tableNumber}</p>` : ""}
+                        ${order.address ? `<p>Address: ${order.address} - ${order.houseNumber}</p>` : ""}
+                        <p>Type: ${order.orderType}</p>
+                        <p>Time: ${order.time}</p>
+                        <button class="btn btn-success send-to-chef" data-index="${index}">Send to Chef</button>
+                        `;
+                    container.appendChild(card);
+                });
+
+
+            }
+
+            // adding the new orders from menu
+            window.addOrderToAdmin = function(orderItem) {
+                const orders = loadAdminOrders();
+                const existing = orders.find(o => o.id === orderItem.id);
+                if (existing) existing.qty += orderItem.qty || 1;
+                else orders.push({ ...orderItem, qty: orderItem.qty || 1 });
+                saveAdminOrders(orders);
+                renderAdminOrders();
+            };
+
+            // sending orders to chef via just a button oh my god this is magic 😂
+            document.addEventListener("click", (e) => {
+            if (e.target.classList.contains("send-to-chef")) {
+                const index = e.target.getAttribute("data-index");
+                const orders = JSON.parse(localStorage.getItem("admin_orders")) || [];
+                const order = orders[index];
+
+                if (order) {
+                // sending to chef's list
+                let chefOrders = JSON.parse(localStorage.getItem("chef_orders")) || [];
+                chefOrders.push(order);
+                localStorage.setItem("chef_orders", JSON.stringify(chefOrders));
+
+                // removeing it from admin list
+                orders.splice(index, 1);
+                localStorage.setItem("admin_orders", JSON.stringify(orders));
+
+                // reefresh admin orders and making magic ...!
+                renderAdminOrders();
+                alert("Order sent to Chef!");
+                }
+            }
+            });
+
+            // the render must be done don't forget if you hate more bugs!!
+            renderAdminOrders();
+            
+        });
+
+        // 4- admin menu managemnet
+
+        // load menu from localStorage or JSON 
+        // since I can't access the selfish JSON and change it with my magical wand --> JS I am supposed to write  more codes!!!!
+        async function loadMenuData() {
+        const savedMenu = localStorage.getItem("menuData");
+        if (savedMenu) {
+            return JSON.parse(savedMenu);
+        } else {
+            const response = await fetch("menu.json");
+            const data = await response.json();
+            localStorage.setItem("menuData", JSON.stringify(data));
+            return data;
+        }
+        }
+
+        // plaease save menu to localStorage my lord
+        function saveMenuData(data) {
+        localStorage.setItem("menuData", JSON.stringify(data));
+        }
+
+        // please rende menu list
+        function renderAdminMenu() {
+        const list = document.getElementById("foodItems");
+        if (!list) return; // In case admin is on another section
+
+        const menu = JSON.parse(localStorage.getItem("menuData")) || [];
+        list.innerHTML = "";
+
+        menu.forEach((food, index) => {
+            const li = document.createElement("li");
+            li.className = "list-group-item d-flex justify-content-between align-items-center";
+            li.innerHTML = `
+            <div>
+                <strong>${food.name}</strong> — $${food.price}  
+                <span class="text-muted">(${food.category})</span>
+            </div>
+            <button class="btn btn-sm btn-danger" data-index="${index}">Delete</button>
+            `;
+            list.appendChild(li);
+        });
+
+        // Delete item handler
+            list.querySelectorAll("button").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    const index = e.target.dataset.index;
+                    const menu = JSON.parse(localStorage.getItem("menuData")) || [];
+                    menu.splice(index, 1);
+                    saveMenuData(menu);
+                    renderAdminMenu(); // Refresh UI
+                    });
+                });
+            }
+
+        // now handle add food form if yiu are willing
+        function setupAddFoodForm() {
+        const form = document.getElementById("addFoodForm");
+        if (!form) return; // If admin is yet not on menu section yet
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const newFood = {
+            id: Date.now(),
+            name: document.getElementById("foodName").value.trim(),
+            price: parseFloat(document.getElementById("foodPrice").value.trim()),
+            category: document.getElementById("foodCategory").value.trim(),
+            description: document.getElementById("foodDescription").value.trim(),
+            image: document.getElementById("foodImage").value.trim()
+            };
+
+            if (!newFood.name || !newFood.price || !newFood.category) {
+            alert("Please fill all fields!");
+            return;
+            }
+
+            const menu = JSON.parse(localStorage.getItem("menuData")) || [];
+            menu.push(newFood);
+            saveMenuData(menu);
+            renderAdminMenu();
+            form.reset();
+        });
+        }
+
+        // handle reeset btn
+        function setupResetMenu() {
+        const resetBtn = document.getElementById("resetMenuBtn");
+        if (!resetBtn) return;
+
+        resetBtn.addEventListener("click", async () => {
+            if (confirm("Are you sure you want to reset the menu to default?")) {
+            const response = await fetch("menu.json");
+            const defaultMenu = await response.json();
+            saveMenuData(defaultMenu);
+            renderAdminMenu();
+            alert("Menu has been reset to default.");
+            }
+        });
+        }
+
+        
+        // 5 - chef logic dash
+        function renderChefOrders() {
+        const kitchenContainer = document.getElementById("kitchen-container");
+        if (!kitchenContainer) return;
+
+        kitchenContainer.innerHTML = "";
+        const orders = JSON.parse(localStorage.getItem("chef_orders")) || [];
+
+        if (orders.length === 0) {
+            kitchenContainer.innerHTML = "<p>No current kitchen orders.</p>";
+            return;
+        }
+
+        orders.forEach((order, index) => {
+            const card = document.createElement("div");
+            card.classList.add("card", "mb-3", "p-3");
+            card.innerHTML = `
+            <h5>${order.name}</h5>
+            <p>Quantity: ${order.qty}</p>
+            <p>Price: $${order.price}</p>
+            <p>Client: ${order.clientName} ${order.clientSurname}</p>
+            ${order.tableNumber ? `<p>Table: ${order.tableNumber}</p>` : ""}
+            ${order.address ? `<p>Address: ${order.address} - ${order.houseNumber}</p>` : ""}
+            <p>Type: ${order.orderType}</p>
+            <p>Time: ${order.time}</p>
+            <button class="btn btn-warning mark-progress" data-index="${index}">Mark in Progress</button>
+            `;
+            kitchenContainer.appendChild(card);
+        });
+        }
+
+        // handle order progress & archive
+        const kitchenContainer = document.getElementById("kitchen-container");
+        if (kitchenContainer) {
+        kitchenContainer.addEventListener("click", e => {
+            const index = e.target.dataset.index;
+            if (index === undefined) return;
+
+            let orders = JSON.parse(localStorage.getItem("chef_orders")) || [];
+
+            if (e.target.classList.contains("mark-progress")) {
+            const order = orders[index];
+            let progressOrders = JSON.parse(localStorage.getItem("chef_progress")) || [];
+            progressOrders.push(order);
+            localStorage.setItem("chef_progress", JSON.stringify(progressOrders));
+            orders.splice(index, 1);
+            localStorage.setItem("chef_orders", JSON.stringify(orders));
+            renderChefOrders();
+            renderChefProgress();
+            }
+        });
+        }
+
+        // progress section
+        function renderChefProgress() {
+        const container = document.getElementById("progress-container");
+        if (!container) return;
+        container.innerHTML = "";
+        const progressOrders = JSON.parse(localStorage.getItem("chef_progress")) || [];
+
+        if (progressOrders.length === 0) {
+            container.innerHTML = "<p>No ongoing orders.</p>";
+            return;
+        }
+
+        progressOrders.forEach((order, i) => {
+            const div = document.createElement("div");
+            div.classList.add("card", "mb-3", "p-3");
+            div.innerHTML = `
+            <h5>${order.name}</h5>
+            <p>Quantity: ${order.qty}</p>
+            <p>Price: $${order.price}</p>
+            <button class="btn btn-success btn-sm done-order" data-index="${i}">
+                Move to Archive
+            </button>
+            `;
+            container.appendChild(div); // not kitchenContainer , be careful!
+        });
+        }
+
+        // handle progress --> to archive
+        const progressContainer = document.getElementById("progress-container");
+        if (progressContainer) {
+        progressContainer.addEventListener("click", e => {
+            const index = e.target.dataset.index;
+            if (index === undefined) return;
+            let progressOrders = JSON.parse(localStorage.getItem("chef_progress")) || [];
+            let archiveOrders = JSON.parse(localStorage.getItem("chef_archive")) || [];
+
+            if (e.target.classList.contains("done-order")) {
+            const order = progressOrders[index];
+            archiveOrders.push(order);
+            localStorage.setItem("chef_archive", JSON.stringify(archiveOrders));
+            progressOrders.splice(index, 1);
+            localStorage.setItem("chef_progress", JSON.stringify(progressOrders));
+            renderChefProgress();
+            renderChefArchive();
+            }
+        });
+        }
+
+        // archive aection
+        function renderChefArchive() {
+        const container = document.getElementById("archive-container");
+        if (!container) return;
+        container.innerHTML = "";
+        const archiveOrders = JSON.parse(localStorage.getItem("chef_archive")) || [];
+
+        if (archiveOrders.length === 0) {
+            container.innerHTML = "<p>No archived orders.</p>";
+            return;
+        }
+
+            archiveOrders.forEach(order => {
+                const div = document.createElement("div");
+                div.classList.add("card", "mb-3", "p-3");
+                div.innerHTML = `
+                <h5>${order.name}</h5>
+                <p>Quantity: ${order.qty}</p>
+                <p>Price: $${order.price}</p>
+                <p class="text-success">✅ Completed</p>
+                `;
+                container.appendChild(div); 
+            });
+            }
+
+        // using real stored role
+        const role = localStorage.getItem("role") || getCookie("role");
+
+        if (role === "chef") {
+            renderChefOrders();
+            renderChefProgress();
+            renderChefArchive();
+        }
+
+        // loading admin reports
+        function loadAdminReports() {
+            return JSON.parse(localStorage.getItem("admin_reports")) || [];
+        }
+
+        // saveing admin reports
+        function saveAdminReports(reports) {
+            localStorage.setItem("admin_reports", JSON.stringify(reports));
+        }
+
+        // loading delivered reports
+        function loadDeliveredReports() {
+            return JSON.parse(localStorage.getItem("admin_delivered")) || [];
+        }
+
+        // saveing delivered reports
+        function saveDeliveredReports(delivered) {
+            localStorage.setItem("admin_delivered", JSON.stringify(delivered));
+        }
+
+        // rendering admin reports
+        function renderAdminReports() {
+            const reportsContainer = document.getElementById("reports-container");
+            const deliveredContainer = document.getElementById("delivered-container");
+
+            if (!reportsContainer || !deliveredContainer) return;
+
+            const reports = loadAdminReports();
+            const delivered = loadDeliveredReports();
+
+            // clearing containers
+            reportsContainer.innerHTML = "";
+            deliveredContainer.innerHTML = "";
+
+            // rendering new reports
+            if (reports.length === 0) {
+                reportsContainer.innerHTML = "<p>No new reports.</p>";
+            } else {
+                reports.forEach((order, index) => {
+                    const card = document.createElement("div");
+                    card.classList.add("card", "mb-3", "p-3");
+                    card.innerHTML = `
+                        <h5>${order.name}</h5>
+                        <p>Quantity: ${order.qty}</p>
+                        <p>Price: $${order.price}</p>
+                        <p>Client: ${order.clientName} ${order.clientSurname}</p>
+                        ${order.tableNumber ? `<p>Table: ${order.tableNumber}</p>` : ""}
+                        ${order.address ? `<p>Address: ${order.address} - ${order.houseNumber}</p>` : ""}
+                        <p>Type: ${order.orderType}</p>
+                        <p>Time: ${order.time}</p>
+                        <button class="btn btn-success btn-sm mark-delivered" data-index="${index}">Delivered</button>
+                    `;
+                    reportsContainer.appendChild(card);
+                });
+            }
+
+            // rendering delivered orders
+            if (delivered.length === 0) {
+                deliveredContainer.innerHTML = "<p>No delivered orders yet.</p>";
+            } else {
+                delivered.forEach(order => {
+                    const card = document.createElement("div");
+                    card.classList.add("card", "mb-3", "p-3", "bg-light");
+                    card.innerHTML = `
+                        <h5>${order.name}</h5>
+                        <p>Quantity: ${order.qty}</p>
+                        <p>Price: $${order.price}</p>
+                        <p>Client: ${order.clientName} ${order.clientSurname}</p>
+                        ${order.tableNumber ? `<p>Table: ${order.tableNumber}</p>` : ""}
+                        ${order.address ? `<p>Address: ${order.address} - ${order.houseNumber}</p>` : ""}
+                        <p>Type: ${order.orderType}</p>
+                        <p>Time: ${order.time}</p>
+                        <p class="text-success">✅ Delivered</p>
+                    `;
+                    deliveredContainer.appendChild(card);
+                });
+            }
+        }
+
+        // function to pull new reports from chef archive for our dear admin as they requested!
+        function pullChefArchiveToReports() {
+            const chefArchive = JSON.parse(localStorage.getItem("chef_archive")) || [];
+            if (chefArchive.length === 0) return;
+
+            // add to admin_reports
+            const adminReports = loadAdminReports();
+            const updatedReports = adminReports.concat(chefArchive);
+            saveAdminReports(updatedReports);
+
+            // clear chef archive after pulling
+            localStorage.setItem("chef_archive", JSON.stringify([]));
+
+            renderAdminReports();
+        }
+        // event delegation for delivered buttons
+        document.getElementById("reports-container").addEventListener("click", (e) => {
+            if (e.target.classList.contains("mark-delivered")) {
+                const index = e.target.dataset.index;
+                let reports = loadAdminReports();
+                let delivered = loadDeliveredReports();
+
+                const order = reports[index];
+                if (!order) return;
+
+                // Move order to delivered
+                delivered.push(order);
+                saveDeliveredReports(delivered);
+
+                // Remove from new reports
+                reports.splice(index, 1);
+                saveAdminReports(reports);
+
+                renderAdminReports();
+            }
+        });
+
+        // when admin dashboard is loaded calling functions down
+        if (role === "admin") {
+            pullChefArchiveToReports();
+            renderAdminReports();
+        }
+            
+        // initializing everything --> happy ending with this final asynchrounous functionnn
+        document.addEventListener("DOMContentLoaded", async () => {
+            await loadMenuData(); 
+            renderAdminMenu();
+            setupAddFoodForm();
+            setupResetMenu();
+        });
+        
+    </script>
+</body>
+</html>

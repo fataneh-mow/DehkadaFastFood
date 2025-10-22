@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Dehkada</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="media/hamburger.ico" type="image/x-icon">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style/style.css">
+
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center vh-100 sec-1-card">
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm py-3 no-animation">
+          <div class="container">
+            <a class="navbar-brand fw-bold bangers-regular fs-3 brand" href="#">Dehkada</a>
+    
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+    
+            <div class="collapse navbar-collapse" id="navbarMenu">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                <li class="nav-item"><a class="nav-link active text-light navs" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link text-light navs" href="menu.html">Menu</a></li>
+                <li class="nav-item"><a class="nav-link text-light navs" href="card.html">Card</a></li>
+                <li class="nav-item"><a class="nav-link text-light navs" href="contact.html">Contact</a></li>
+                <li class="nav-item ms-lg-3">
+                  <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+    </header>
+    
+
+    <section class="sec-1-login">
+      <div class="login-card p-5 rounded shadow-lg">
+        <h2 class="text-center mb-4 fw-bold text-warning">Welcome to Dehkada</h2>
+
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">
+              <i class="fa fa-user me-2 text-warning"></i>Username
+            </label>
+            <input type="text" id="username" class="form-control border-warning" placeholder="Enter your username" required>
+            <div class="invalid-feedback">Username is required.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold">
+              <i class="fa fa-lock me-2 text-warning"></i>Password
+            </label>
+            <input type="password" id="password" class="form-control border-warning" placeholder="Enter your password" required>
+            <div class="invalid-feedback">Password cannot be empty.</div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-warning text-light fw-bold">Login</button>
+          </div>
+
+          <p class="text-center text-secondary mt-3 mb-0">
+            Don’t have an account? <a href="#" class="text-warning text-decoration-none fw-semibold">Register</a>
+          </p>
+        </form>
+
+        <p id="massege" class="mt-3 text-center"></p>
+      </div>
+    </section>
+
+  
+    <script>
+      "use strict";
+      
+      // Page to redirect based on role
+      const rolePages = {
+        admin: "dashboard.html",
+        chef: "dashboard.html"
+      };
+      
+      // Cookie helpers
+      const setCookie = (name, value, seconds) => {
+        const expires = new Date(Date.now() + seconds * 1000).toUTCString();
+        document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+      };
+      
+      const getCookie = (name) => {
+        const cookies = document.cookie.split("; ");
+        for (let cookie of cookies) {
+          const [key, value] = cookie.split("=");
+          if (key === name) return value;
+        }
+        return null;
+      };
+      
+      document.addEventListener("DOMContentLoaded", () => {
+        // Redirect if already logged in
+        const cookieUser = getCookie("username");
+        const localUser = localStorage.getItem("username");
+        const userRole = localStorage.getItem("role") || getCookie("role");
+      
+        if ((localUser || cookieUser) && userRole && rolePages[userRole]) {
+          window.location.href = rolePages[userRole];
+          return;
+        }
+      
+        const loginForm = document.getElementById("login-form");
+        if (!loginForm) return;
+      
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+      
+          const username = document.getElementById("username").value.toLowerCase().trim();
+          const password = document.getElementById("password").value;
+          const massege = document.getElementById("massege");
+      
+          let role = null;
+      
+          // Defininig your login roles --> admn or chef
+          if (username === "admin" && password === "1234") role = "admin";
+          else if (username === "chef" && password === "1234") role = "chef";
+      
+          if (role) {
+            // Save login info
+            setCookie("username", username, 3600);
+            setCookie("role", role, 3600);
+            localStorage.setItem("username", username);
+            localStorage.setItem("role", role);
+      
+            massege.textContent = "Login successful!";
+            massege.style.color = "green";
+      
+            // Redirect to the correct page
+            setTimeout(() => window.location.href = rolePages[role], 1000);
+          } else {
+            massege.textContent = "Invalid Login!";
+            massege.style.color = "red";
+          }
+        });
+      });
+    </script>
+</body>
+</html>
